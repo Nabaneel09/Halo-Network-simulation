@@ -1,0 +1,72 @@
+# Edit this file to change the input data, columns or units. No Python changes needed.
+
+# ---- How to read a catalogue ----------------------------------------------
+[columns]               # column NUMBER (first column = 1) or column NAME in quotes
+x = 1
+y = 2
+z = 3
+mass = 5
+
+[units]
+position_unit = "box fraction"   # "box fraction", "Mpc" or "Mpc/h"
+box_size_mpc = 150.0             # side of the box, Mpc
+length_type = "comoving"         # "comoving" or "physical": what the Mpc above mean
+h = 0.678                        # only used to show lengths in Mpc/h as well
+mass_unit = "solar masses"
+mass_definition = "total M200 (200 times the cosmic mean density)"
+redshift_note = "z = 0.2"
+
+# ---- Starting values of the controls --------------------------------------
+[reference]
+mass_cut = 1e11
+mass_step = 5e11                 # slider: 1e11, 5e11, 10e11, 15e11, ...
+linking_length_mpc = 11.8        # = 8 Mpc/h, as in arXiv:2511.22573
+
+[compare]
+linking_lengths_mpc = [5, 8, 11.8, 15]
+mass_cuts = [1e11, 5e11, 10e11, 15e11]
+
+# ---- Limits that keep large catalogues usable -----------------------------
+[limits]
+max_links = 5_000_000            # stop instead of building a bigger network
+exact_centrality_halos = 3000    # above this, harmonic centrality uses a sample
+centrality_sample = 300
+centrality_max_links = 1_000_000  # above this, harmonic centrality is skipped
+drawn_links = 15000
+
+# ---- Catalogues in the menu (label = path; relative paths start here) -----
+[catalogues]
+"No feedback (19_08, sigma8 = 0.8)" = "../19_08_halof_200_new.dat"
+"Fe3G" = "../19_fe3G_halof_200_new.dat"
+"Fe3lA" = "../19_fe3IA_halof_200_new.dat"
+"Fe3LG" = "../19_fe3Ig_halof_200_new.dat"
+"sigma8 = 0.5" = "D:/Downloads/var11/19_05_halof_200_new.dat"
+"sigma8 = 0.6" = "D:/Downloads/var11/19_06_halof_200_new.dat"
+"sigma8 = 0.7" = "D:/Downloads/var11/19_07_halof_200_new.dat"
+"sigma8 = 0.9" = "D:/Downloads/var11/19_09_halof_200_new.dat"
+"B = 1e-16 G" = "D:/Downloads/var11/19_B16_08_halof_200_new.dat"
+"B = 1e-9 G" = "D:/Downloads/var11/19_B09_08_halof_200_new.dat"
+"B = 2e-9 G" = "D:/Downloads/var11/19_B209_08_halof_200_new.dat"
+"B = 4e-9 G" = "D:/Downloads/var11/19_B409_08_halof_200_new.dat"
+"P(k) ~ k^-2.9" = "D:/Downloads/var11/19_minus2.9_08_halof_200_new.dat"
+
+# ---- Runs shown first in the CDF and LCC views ----------------------------
+[runs_view]
+default = ["No feedback (19_08, sigma8 = 0.8)", "Fe3G", "Fe3lA", "Fe3LG"]
+lcc_lengths_mpc = [1, 30, 0.5]   # start, stop, step
+
+# ---- Line colour and style of each run (solid, dash, dot) -----------------
+[styles]
+"No feedback (19_08, sigma8 = 0.8)" = ["darkorange", "solid"]
+"Fe3G" = ["blue", "solid"]
+"Fe3lA" = ["green", "solid"]
+"Fe3LG" = ["purple", "solid"]
+"sigma8 = 0.5" = ["#7f0000", "dash"]
+"sigma8 = 0.6" = ["#e34a33", "dash"]
+"sigma8 = 0.7" = ["#b8860b", "dash"]
+"sigma8 = 0.9" = ["#008080", "dash"]
+"B = 1e-16 G" = ["#555555", "dot"]
+"B = 1e-9 G" = ["#1f9bcf", "dot"]
+"B = 2e-9 G" = ["#d6409f", "dot"]
+"B = 4e-9 G" = ["#14385c", "dot"]
+"P(k) ~ k^-2.9" = ["#8c564b", "dot"]
